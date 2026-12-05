@@ -1,0 +1,639 @@
+/* ============================================================
+   Garden — Our Garden（Phase 3.3a）
+   ============================================================ */
+
+.garden-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: stretch;
+  margin-top: var(--space-5);
+}
+
+/* ---- 植物展示区 ---- */
+.garden-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.garden-scene {
+  --pixel-unit: 5px;
+  position: relative;
+  flex: 1;
+  min-height: 340px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    180deg,
+    #d6eaf3 0 56%,
+    #c2d4ac 56% 72%,
+    #a9bf92 72% 100%
+  );
+}
+
+.garden-scene__sun {
+  position: absolute;
+  top: 7%;
+  right: 8%;
+  animation: garden-sun-glow 6s ease-in-out infinite;
+}
+
+.garden-scene__cloud {
+  position: absolute;
+  top: 12%;
+  left: 7%;
+  opacity: 0.9;
+  animation: garden-cloud-drift 50s ease-in-out infinite alternate;
+}
+
+.garden-scene__ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30%;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.06) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+.garden-plant {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 26px;
+  filter: drop-shadow(0 6px 0 rgba(61, 59, 50, 0.14));
+}
+
+.garden-plant--pop {
+  animation: garden-plant-pop 620ms var(--ease-soft);
+}
+
+/* 水滴 */
+.garden-drops {
+  position: absolute;
+  top: 30%;
+  left: 42%;
+  z-index: 3;
+  width: 40px;
+  height: 0;
+}
+
+.garden-drops span {
+  position: absolute;
+  top: 0;
+  width: 4px;
+  height: 12px;
+  background-color: var(--color-sky-deep);
+  border-radius: 1px;
+  animation: garden-drop-fall 900ms ease-in forwards;
+}
+
+.garden-drops span:nth-child(1) {
+  left: 4px;
+}
+
+.garden-drops span:nth-child(2) {
+  left: 18px;
+  animation-delay: 120ms;
+}
+
+.garden-drops span:nth-child(3) {
+  left: 30px;
+  animation-delay: 220ms;
+}
+
+/* 施肥的星星 */
+.garden-sparks {
+  position: absolute;
+  top: 34%;
+  left: 46%;
+  z-index: 3;
+  width: 60px;
+  height: 40px;
+}
+
+.garden-sparks span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-butter-deep);
+  animation: garden-spark-rise 900ms ease-out forwards;
+}
+
+.garden-sparks span:nth-child(1) {
+  left: 4px;
+  top: 18px;
+}
+
+.garden-sparks span:nth-child(2) {
+  left: 22px;
+  top: 10px;
+  animation-delay: 100ms;
+}
+
+.garden-sparks span:nth-child(3) {
+  left: 38px;
+  top: 20px;
+  animation-delay: 180ms;
+}
+
+.garden-sparks span:nth-child(4) {
+  left: 50px;
+  top: 12px;
+  animation-delay: 260ms;
+}
+
+.garden-stage__caption {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ---- 右侧信息面板 ---- */
+.garden-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.garden-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.garden-panel__name {
+  margin: 0;
+  color: var(--color-sage-dark);
+  font-size: 22px;
+}
+
+.garden-panel__badge {
+  padding: 3px 8px;
+  background-color: rgba(182, 201, 160, 0.4);
+  border: 1px solid rgba(90, 117, 65, 0.3);
+  border-radius: var(--radius-xs);
+  color: var(--color-sage-dark);
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.garden-panel__status {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.garden-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.garden-meter__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--color-ink-soft);
+  font-family: var(--font-pixel);
+  font-size: 11px;
+}
+
+.garden-meter__track {
+  height: 12px;
+  background-color: var(--color-cream-deep);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+.garden-meter__fill {
+  display: block;
+  height: 100%;
+  background-color: var(--color-sage);
+  transition: width var(--dur-base) var(--ease-soft);
+}
+
+.garden-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.garden-hint {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 11px;
+}
+
+.garden-feedback {
+  min-height: 34px;
+  margin: 0;
+  padding: 6px 8px;
+  background-color: rgba(182, 201, 160, 0.25);
+  border-radius: var(--radius-xs);
+  color: var(--color-sage-dark);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ---- 成长阶段 ---- */
+.garden-stages {
+  margin-top: var(--space-4);
+}
+
+.garden-section__title {
+  margin: 0 0 var(--space-3);
+  color: var(--color-sage-dark);
+  font-size: 16px;
+}
+
+.stage-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage-list__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 4px 8px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--color-ink-soft);
+  font-size: 12px;
+  opacity: 0.55;
+}
+
+.stage-list__item--done {
+  opacity: 0.85;
+  color: var(--color-sage-dark);
+}
+
+.stage-list__item--active {
+  opacity: 1;
+  background-color: rgba(182, 201, 160, 0.32);
+  border-color: var(--color-sage-soft);
+  color: var(--color-sage-dark);
+  box-shadow: var(--shadow-pixel-xs);
+}
+
+.stage-list__label {
+  white-space: nowrap;
+}
+
+/* ---- 照顾记录 ---- */
+.garden-history {
+  margin-top: var(--space-4);
+}
+
+.care-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.care-item {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.care-item__dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-sage);
+  border: 1px solid var(--color-sage-dark);
+}
+
+.care-item__text {
+  color: var(--color-ink);
+  font-size: 13px;
+}
+
+.care-item__time {
+  color: var(--color-ink-soft);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.garden-history__note {
+  margin: var(--space-3) 0 0;
+  color: var(--color-ink-soft);
+  font-size: 11px;
+}
+
+/* ---- 动效 ---- */
+@keyframes garden-plant-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.05) translateY(-4px);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes garden-drop-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(150px);
+  }
+}
+
+@keyframes garden-spark-rise {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-44px) scale(0.6);
+  }
+}
+
+@keyframes garden-sun-glow {
+  0%,
+  100% {
+    opacity: 0.86;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes garden-cloud-drift {
+  from {
+    transform: translateX(-8px);
+  }
+  to {
+    transform: translateX(8px);
+  }
+}
+
+/* ---- 平板 ---- */
+@media (max-width: 899px) {
+  .garden-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .garden-scene {
+    min-height: 300px;
+  }
+}
+
+/* ---- 手机 ---- */
+@media (max-width: 640px) {
+  .garden-grid {
+    margin-top: var(--space-4);
+  }
+
+  .garden-scene {
+    --pixel-unit: 4px;
+    min-height: 240px;
+  }
+
+  .garden-plant {
+    margin-bottom: 18px;
+  }
+
+  .garden-actions .pixel-button {
+    flex: 1;
+    min-height: 44px;
+  }
+
+  .stage-list {
+    gap: 4px;
+  }
+
+  .stage-list__item {
+    padding: 8px 2px 6px;
+    font-size: 11px;
+  }
+}
+
+/* ============================================================
+   Phase 6：真实植物数据状态
+   ============================================================ */
+
+.garden-state {
+  margin-top: var(--space-5);
+  padding: var(--space-6);
+}
+
+.garden-error {
+  margin: 0 0 var(--space-3);
+  padding: 9px 11px;
+  border: 2px solid var(--color-danger);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-pink-paper);
+  color: var(--color-danger);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.garden-empty-plant {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 28px;
+  opacity: 0.86;
+  filter: drop-shadow(0 6px 0 rgba(61, 59, 50, 0.12));
+}
+
+.garden-plant-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.garden-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.garden-field__label {
+  color: var(--color-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.garden-field input,
+.garden-field select {
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 2px solid var(--color-line-dark);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 14px;
+  box-shadow: var(--shadow-pixel-inset);
+}
+
+.garden-field input::placeholder {
+  color: var(--color-line-dark);
+}
+
+.garden-field input:focus,
+.garden-field select:focus {
+  border-color: var(--color-sage-dark);
+}
+
+.garden-field input:disabled,
+.garden-field select:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.garden-last {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.garden-feedback--error {
+  background-color: var(--color-pink-paper);
+  color: var(--color-danger);
+}
+
+.garden-history__empty {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 13px;
+}
+/* ---- Phase 12: Garden collection ---- */
+.garden-decor {
+  position: absolute;
+  right: 12%;
+  bottom: 18%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 249, 235, 0.82);
+  box-shadow: var(--shadow-pixel-xs);
+}
+
+.garden-decor__cloud {
+  width: 34px;
+}
+
+.garden-collection {
+  margin-top: var(--space-4);
+}
+
+.garden-collection__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.garden-collection__note {
+  margin: 4px 0 0;
+  color: var(--color-ink-soft);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.garden-collection__count {
+  flex-shrink: 0;
+  color: var(--color-sage-dark);
+  font-family: var(--font-pixel);
+  font-size: 12px;
+}
+
+.garden-decor-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.garden-decor-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 8px;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-paper);
+  text-align: center;
+}
+
+.garden-decor-card--selected {
+  border-color: var(--color-sage-dark);
+  background-color: rgba(182, 201, 160, 0.22);
+}
+
+.garden-decor-card--locked {
+  opacity: 0.62;
+}
+
+.garden-decor-card__sprite {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+}
+
+.garden-decor-card__name {
+  color: var(--color-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.garden-decor-card__desc {
+  color: var(--color-ink-soft);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.garden-decor-card__lock {
+  color: var(--color-line-dark);
+  font-family: var(--font-pixel);
+  font-size: 9px;
+}
+
+@media (max-width: 760px) {
+  .garden-decor-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

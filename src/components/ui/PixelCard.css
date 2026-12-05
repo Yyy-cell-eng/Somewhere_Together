@@ -1,0 +1,34 @@
+.pixel-card {
+  position: relative;
+  padding: var(--space-5);
+  background-color: var(--color-paper);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-pixel);
+}
+
+.pixel-card--cream {
+  background-color: var(--color-cream);
+}
+
+.pixel-card--pink {
+  background-color: var(--color-pink-paper);
+  border-color: #f1b9c4;
+}
+
+.pixel-card--sky {
+  background-color: var(--color-sky-paper);
+  border-color: #a6cddd;
+}
+
+.pixel-card--butter {
+  background-color: #fbf1d6;
+  border-color: #d9ba63;
+}
+
+@media (max-width: 640px) {
+  .pixel-card {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+  }
+}

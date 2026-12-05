@@ -1,0 +1,17 @@
+.layout {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout__main {
+  flex: 1;
+  width: 100%;
+}
+
+/* 给底部固定导航留出空间，避免遮挡页面内容（含账户行的额外高度） */
+@media (max-width: 640px) {
+  .layout__main {
+    padding-bottom: 210px;
+  }
+}

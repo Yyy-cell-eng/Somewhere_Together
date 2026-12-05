@@ -1,0 +1,225 @@
+/* ============================================================
+   Profile editor — Phase 11 Profile
+   ============================================================ */
+
+.profile-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background-color: rgba(61, 59, 50, 0.42);
+  backdrop-filter: blur(2px);
+}
+
+.profile-modal__panel {
+  width: min(100%, 520px);
+  max-height: calc(100svh - 32px);
+  overflow-y: auto;
+  padding: var(--space-5);
+  text-align: left;
+  animation: profile-modal-in 180ms var(--ease-soft);
+}
+
+.profile-modal__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.profile-modal__eyebrow {
+  margin: 0 0 4px;
+  color: var(--color-sage-dark);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.profile-modal__title {
+  margin: 0;
+  color: var(--color-sage-dark);
+  font-size: 22px;
+}
+
+.profile-modal__close {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-cream);
+  color: var(--color-ink-soft);
+  cursor: pointer;
+  font-family: var(--font-pixel);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.profile-modal__close:hover:not(:disabled) {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.profile-modal__close:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.profile-modal__error,
+.profile-modal__saved {
+  margin: 0 0 var(--space-3);
+  padding: 8px 10px;
+  border: 2px solid var(--color-danger);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-pink-paper);
+  color: var(--color-danger);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.profile-modal__saved {
+  border-color: var(--color-sage);
+  background-color: rgba(182, 201, 160, 0.3);
+  color: var(--color-sage-dark);
+}
+
+.profile-modal__loading {
+  margin: var(--space-4) 0;
+  color: var(--color-ink-soft);
+  font-size: 13px;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.profile-field label,
+.profile-field legend {
+  color: var(--color-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.profile-field input[type='text'] {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 2px solid var(--color-line-dark);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 15px;
+  box-shadow: var(--shadow-pixel-inset);
+}
+
+.profile-field input[type='text']:focus {
+  border-color: var(--color-sage-dark);
+}
+
+.profile-field input[type='text']:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.profile-field__hint {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 11px;
+}
+
+.profile-avatars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-top: 4px;
+}
+
+.profile-avatar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-paper);
+  color: var(--color-ink-soft);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.profile-avatar:hover {
+  border-color: var(--color-sage-soft);
+}
+
+.profile-avatar--active {
+  border-color: var(--color-sage-dark);
+  background-color: rgba(182, 201, 160, 0.28);
+  color: var(--color-sage-dark);
+  box-shadow: var(--shadow-pixel-xs);
+}
+
+.profile-avatar__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.profile-avatar:focus-within {
+  outline: 3px solid var(--color-sage-dark);
+  outline-offset: 2px;
+}
+
+.profile-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+@keyframes profile-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .profile-modal {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .profile-modal__panel {
+    width: 100%;
+    max-height: 88svh;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  .profile-form__actions .pixel-button {
+    flex: 1 1 45%;
+  }
+}

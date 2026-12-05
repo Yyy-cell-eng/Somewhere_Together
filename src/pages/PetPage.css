@@ -1,0 +1,570 @@
+/* ============================================================
+   Our Pet — Our Little Friend（Phase 3.3b）
+   ============================================================ */
+
+.pet-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: stretch;
+  margin-top: var(--space-5);
+}
+
+/* ---- 室内场景 ---- */
+.pet-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.pet-scene {
+  position: relative;
+  flex: 1;
+  min-height: 340px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    180deg,
+    #ece0cc 0 60%,
+    #dcc9aa 60% 62%,
+    #cfb995 62% 100%
+  );
+}
+
+.pet-scene__wall {
+  position: absolute;
+  inset: 0 0 38% 0;
+  background-image: radial-gradient(rgba(133, 160, 106, 0.18) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.pet-scene__window {
+  position: absolute;
+  top: 12%;
+  left: 10%;
+  width: 32%;
+  height: 30%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(180deg, #c8e3ef 0 70%, #dcecf4 70% 100%);
+  border: 4px solid var(--color-line);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-pixel-xs);
+}
+
+.pet-scene__rug {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  width: 58%;
+  height: 15%;
+  transform: translateX(-50%);
+  background-color: #ecc2ca;
+  border: 2px solid #d98f9f;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-pixel-xs);
+}
+
+.pet-scene__pet {
+  position: absolute;
+  left: 50%;
+  bottom: 15%;
+  transform: translateX(-50%);
+  z-index: 2;
+  filter: drop-shadow(0 6px 0 rgba(61, 59, 50, 0.16));
+}
+
+.pet-scene__pet--bounce {
+  animation: pet-hop 620ms var(--ease-soft);
+}
+
+/* 小球 */
+.pet-ball {
+  position: absolute;
+  left: 16%;
+  bottom: 26%;
+  z-index: 3;
+  animation: pet-ball-arc 900ms var(--ease-soft);
+}
+
+/* 食盆 */
+.pet-bowl {
+  position: absolute;
+  right: 12%;
+  bottom: 12%;
+  z-index: 3;
+  width: 46px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background-color: var(--color-butter);
+  border: 2px solid var(--color-butter-deep);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  box-shadow: var(--shadow-pixel-xs);
+  animation: pet-bowl-pop 700ms var(--ease-soft);
+}
+
+.pet-bowl span {
+  width: 7px;
+  height: 7px;
+  background-color: #a9793f;
+  border-radius: 1px;
+}
+
+/* 抚摸的爱心 */
+.pet-hearts {
+  position: absolute;
+  left: 50%;
+  bottom: 46%;
+  z-index: 3;
+  width: 80px;
+  height: 40px;
+  transform: translateX(-50%);
+}
+
+.pet-hearts .pixel-sprite {
+  position: absolute;
+  animation: pet-heart-rise 1000ms ease-out forwards;
+}
+
+.pet-hearts__one {
+  left: 6px;
+  top: 12px;
+}
+
+.pet-hearts__two {
+  left: 34px;
+  top: 0;
+  animation-delay: 120ms;
+}
+
+.pet-hearts__three {
+  left: 58px;
+  top: 16px;
+  animation-delay: 220ms;
+}
+
+.pet-stage__caption {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ---- 状态面板 ---- */
+.pet-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.pet-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.pet-panel__name {
+  margin: 0;
+  color: var(--color-sage-dark);
+  font-size: 22px;
+}
+
+.pet-panel__badge {
+  padding: 3px 8px;
+  background-color: rgba(166, 205, 221, 0.45);
+  border: 1px solid var(--color-sky-deep);
+  border-radius: var(--radius-xs);
+  color: var(--color-on-sky);
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.pet-panel__status {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.pet-stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pet-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pet-stat__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--color-ink-soft);
+  font-family: var(--font-pixel);
+  font-size: 10.5px;
+}
+
+.pet-stat__track {
+  height: 12px;
+  background-color: var(--color-cream-deep);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+.pet-stat__fill {
+  display: block;
+  height: 100%;
+  transition: width var(--dur-base) var(--ease-soft);
+}
+
+.pet-stat__fill--happy {
+  background-color: var(--color-pink-deep);
+}
+
+.pet-stat__fill--energy {
+  background-color: var(--color-sky-deep);
+}
+
+.pet-stat__fill--hunger {
+  background-color: var(--color-butter-deep);
+}
+
+.pet-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.pet-hint {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.pet-feedback {
+  min-height: 34px;
+  margin: 0;
+  padding: 6px 8px;
+  background-color: rgba(166, 205, 221, 0.25);
+  border-radius: var(--radius-xs);
+  color: var(--color-on-sky);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ---- 记录卡（复用 Garden 的列表样式） ---- */
+.pet-history {
+  margin-top: var(--space-4);
+}
+
+/* ---- 动效 ---- */
+@keyframes pet-hop {
+  0% {
+    transform: translateX(-50%) translateY(0);
+  }
+  40% {
+    transform: translateX(-50%) translateY(-8px);
+  }
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes pet-ball-arc {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(90px, -46px) rotate(140deg);
+  }
+  100% {
+    transform: translate(150px, 0) rotate(280deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pet-bowl-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pet-heart-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.9);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-42px) scale(1.05);
+  }
+}
+
+/* ---- 平板 ---- */
+@media (max-width: 899px) {
+  .pet-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pet-scene {
+    min-height: 300px;
+  }
+}
+
+/* ---- 手机 ---- */
+@media (max-width: 640px) {
+  .pet-grid {
+    margin-top: var(--space-4);
+  }
+
+  .pet-scene {
+    min-height: 240px;
+  }
+
+  .pet-scene__window {
+    width: 38%;
+    height: 28%;
+  }
+
+  .pet-actions {
+    flex-wrap: wrap;
+  }
+
+  .pet-actions .pixel-button {
+    flex: 1 1 30%;
+    min-height: 44px;
+  }
+
+  .pet-panel__name {
+    font-size: 19px;
+  }
+
+  .pet-stat__row {
+    font-size: 10px;
+  }
+}
+
+/* ============================================================
+   Phase 7：真实宠物数据状态
+   ============================================================ */
+
+.pet-state {
+  margin-top: var(--space-5);
+  padding: var(--space-6);
+}
+
+.pet-error {
+  margin: 0 0 var(--space-3);
+  padding: 9px 11px;
+  border: 2px solid var(--color-danger);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-pink-paper);
+  color: var(--color-danger);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.pet-empty-pet {
+  position: absolute;
+  left: 50%;
+  bottom: 16%;
+  transform: translateX(-50%);
+  z-index: 2;
+  opacity: 0.82;
+  filter: drop-shadow(0 6px 0 rgba(61, 59, 50, 0.12));
+}
+
+.pet-adopt-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.pet-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pet-field__label {
+  color: var(--color-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pet-field input,
+.pet-field select {
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 2px solid var(--color-line-dark);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 14px;
+  box-shadow: var(--shadow-pixel-inset);
+}
+
+.pet-field input::placeholder {
+  color: var(--color-line-dark);
+}
+
+.pet-field input:focus,
+.pet-field select:focus {
+  border-color: var(--color-sage-dark);
+}
+
+.pet-field input:disabled,
+.pet-field select:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.pet-last {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.pet-feedback--error {
+  background-color: var(--color-pink-paper);
+  color: var(--color-danger);
+}
+
+.pet-history__empty {
+  margin: 0 0 var(--space-3);
+  color: var(--color-ink-soft);
+  font-size: 13px;
+}
+/* ---- Phase 12: Pet collection ---- */
+.pet-decor {
+  position: absolute;
+  right: 12%;
+  bottom: 18%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 249, 235, 0.82);
+  box-shadow: var(--shadow-pixel-xs);
+}
+
+.pet-collection {
+  margin-top: var(--space-4);
+}
+
+.pet-collection__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.pet-collection__note {
+  margin: 4px 0 0;
+  color: var(--color-ink-soft);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.pet-collection__count {
+  flex-shrink: 0;
+  color: var(--color-sage-dark);
+  font-family: var(--font-pixel);
+  font-size: 12px;
+}
+
+.pet-decor-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pet-decor-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 8px;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-paper);
+  text-align: center;
+}
+
+.pet-decor-card--selected {
+  border-color: var(--color-sage-dark);
+  background-color: rgba(182, 201, 160, 0.22);
+}
+
+.pet-decor-card--locked {
+  opacity: 0.62;
+}
+
+.pet-decor-card__sprite {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+}
+
+.pet-decor-card__name {
+  color: var(--color-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pet-decor-card__desc {
+  color: var(--color-ink-soft);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.pet-decor-card__lock {
+  color: var(--color-line-dark);
+  font-family: var(--font-pixel);
+  font-size: 9px;
+}
+
+@media (max-width: 760px) {
+  .pet-decor-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.pet-section__title {
+  margin: 0;
+  color: var(--color-sage-dark);
+  font-size: 16px;
+}

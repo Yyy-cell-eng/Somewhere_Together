@@ -1,0 +1,641 @@
+/* ============================================================
+   Home 场景（Phase 3.2b）
+   分层：天空 → 太阳/云 → 远山 → 草地 → 房屋/树 → 交互物 → 前景草
+   ============================================================ */
+
+.scene {
+  --pixel-unit: 6px;
+  position: relative;
+  margin-top: var(--space-5);
+  aspect-ratio: 16 / 8.5;
+  overflow: hidden;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-cream);
+  box-shadow: var(--shadow-pixel);
+}
+
+/* ---- 天空 ---- */
+.scene__sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    #c8e3ef 0 46%,
+    #dcecf4 46% 68%,
+    var(--color-cream) 68% 100%
+  );
+}
+
+/* ---- 太阳与云 ---- */
+.scene__sun {
+  position: absolute;
+  top: 6%;
+  right: 9%;
+  z-index: 1;
+  animation: scene-sun-pulse 6s ease-in-out infinite;
+}
+
+.scene__cloud {
+  position: absolute;
+  z-index: 1;
+  opacity: 0.9;
+  animation: scene-cloud-drift 55s ease-in-out infinite alternate;
+}
+
+.scene__cloud--a {
+  top: 12%;
+  left: 6%;
+}
+
+.scene__cloud--b {
+  top: 27%;
+  left: 34%;
+  opacity: 0.75;
+  animation-duration: 40s;
+  animation-delay: -12s;
+}
+
+.scene__cloud--c {
+  top: 8%;
+  right: 7%;
+  opacity: 0.8;
+  animation-duration: 70s;
+  animation-delay: -30s;
+}
+
+/* ---- 远山：硬边折线，营造空气透视 ---- */
+.scene__hills {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 30%;
+  height: 26%;
+  z-index: 1;
+  background-color: var(--color-sage-soft);
+  opacity: 0.55;
+  clip-path: polygon(
+    0 100%,
+    0 62%,
+    8% 48%,
+    16% 60%,
+    26% 40%,
+    38% 58%,
+    50% 44%,
+    62% 62%,
+    74% 46%,
+    86% 60%,
+    94% 50%,
+    100% 64%,
+    100% 100%
+  );
+}
+
+/* ---- 草地：分层色带 + 细草纹 ---- */
+.scene__ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34%;
+  z-index: 2;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.05) 0 6px,
+      transparent 6px 12px
+    ),
+    linear-gradient(
+      180deg,
+      #a8bf90 0 5px,
+      var(--color-sage) 5px 42%,
+      #84a06b 42% 78%,
+      #728d5b 78% 100%
+    );
+}
+
+/* ---- 房屋与树：纯装饰 ---- */
+.scene__prop {
+  position: absolute;
+  z-index: 3;
+}
+
+.scene__prop--house {
+  left: 5%;
+  bottom: 24%;
+}
+
+.scene__prop--tree {
+  right: 30%;
+  bottom: 27%;
+}
+
+/* 树冠摇摆；房屋保持静止 */
+.scene__prop--tree .pixel-sprite {
+  transform-origin: bottom center;
+  animation: pixel-sway 7s ease-in-out infinite;
+}
+
+/* ---- 场景内所有精灵的像素投影（0 模糊，形状跟随 alpha） ---- */
+.scene .pixel-sprite {
+  filter: drop-shadow(0 calc(var(--pixel-unit) * 0.55) 0 rgba(61, 59, 50, 0.14));
+}
+
+.scene__sun,
+.scene__cloud {
+  filter: none;
+}
+
+/* ---- 四个可点击入口 ---- */
+.hotspot {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 2px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 2px;
+  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease-soft);
+}
+
+.hotspot:hover {
+  transform: translateY(-3px);
+}
+
+.hotspot:focus-visible {
+  outline: none;
+}
+
+.hotspot:focus-visible .hotspot__sprite {
+  outline: 3px solid var(--color-sage-dark);
+  outline-offset: 4px;
+  border-radius: var(--radius-xs);
+}
+
+.hotspot__label {
+  /* 绝对定位：标签不再撑大热区宽度，窄屏下不会与相邻入口的可点击区重叠 */
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  margin-bottom: 2px;
+  padding: 2px 6px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-xs);
+  background-color: rgba(255, 250, 240, 0.92);
+  color: var(--color-sage-dark);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 2px);
+  transition:
+    opacity var(--dur-fast) var(--ease-soft),
+    transform var(--dur-fast) var(--ease-soft);
+  pointer-events: none;
+}
+
+.hotspot:hover .hotspot__label,
+.hotspot:focus-visible .hotspot__label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* 各入口的位置与专属动效 */
+.hotspot--garden {
+  left: 30%;
+  bottom: 9%;
+}
+
+.hotspot--garden .hotspot__sprite {
+  transform-origin: bottom center;
+  animation: pixel-sway 5s ease-in-out infinite;
+}
+
+.hotspot--pet {
+  /* 向左下方让位，与右侧 Gifts 入口保持明显间距 */
+  left: 42%;
+  bottom: 7%;
+}
+
+.hotspot--pet .hotspot__sprite {
+  animation: pixel-float 3s ease-in-out infinite;
+}
+
+.hotspot--letters {
+  right: 5%;
+  bottom: 27%;
+}
+
+.hotspot--letters .hotspot__sprite {
+  animation: pixel-float 4s ease-in-out infinite;
+  animation-delay: -1s;
+}
+
+.hotspot--gifts {
+  right: 16%;
+  bottom: 9%;
+}
+
+.hotspot--gifts .hotspot__sprite {
+  animation: pixel-float 3.4s ease-in-out infinite;
+  animation-delay: -0.6s;
+}
+
+/* ---- 前景草：压在画面最前面的几条草叶 ---- */
+.scene__grass {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10%;
+  z-index: 5;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(90, 117, 65, 0.4) 0 3px,
+    transparent 3px 18px
+  );
+  pointer-events: none;
+}
+
+/* ---- 动画 ---- */
+@keyframes scene-cloud-drift {
+  from {
+    transform: translateX(-8px);
+  }
+  to {
+    transform: translateX(8px);
+  }
+}
+
+@keyframes scene-sun-pulse {
+  0%,
+  100% {
+    opacity: 0.86;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ---- 平板：缩小像素颗粒，降低场景高度 ---- */
+@media (max-width: 899px) {
+  .scene {
+    --pixel-unit: 4px;
+    aspect-ratio: 16 / 9;
+  }
+
+  .scene__cloud--b {
+    display: none;
+  }
+
+  /* 平板：Pet 再向左收一点，避免与 Gifts 靠近 */
+  .hotspot--pet {
+    left: 40%;
+    bottom: 7%;
+  }
+}
+
+/* ---- 手机：更小的颗粒、4:3 场景、隐藏装饰、入口放大 ---- */
+@media (max-width: 640px) {
+  .scene {
+    --pixel-unit: 3px;
+    aspect-ratio: 4 / 3;
+    margin-top: var(--space-4);
+  }
+
+  .scene__cloud--b,
+  .scene__cloud--c,
+  .scene__prop--tree {
+    display: none;
+  }
+
+  .scene__hills {
+    height: 22%;
+    bottom: 28%;
+  }
+
+  .scene__prop--house {
+    left: 6%;
+    bottom: 22%;
+  }
+
+  .hotspot {
+    padding: 4px;
+  }
+
+  .hotspot--garden {
+    left: 36%;
+    bottom: 10%;
+  }
+
+  .hotspot--pet {
+    /* 手机：向左收 4%，并略微上移，与 Gifts 完全分开 */
+    left: 54%;
+    bottom: 8%;
+  }
+
+  .hotspot--letters {
+    right: 2%;
+    bottom: 30%;
+  }
+
+  .hotspot--gifts {
+    right: 12%;
+    bottom: 8%;
+  }
+
+  /* 手机上让标签常显，便于识别点击区域 */
+  .hotspot__label {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    font-size: 9px;
+  }
+}
+
+/* ============================================================
+   Phase 3.2c：问候区与底部信息卡
+   ============================================================ */
+
+.home-greeting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  background-color: var(--color-paper);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-pixel);
+}
+
+.home-greeting__people {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.home-greeting__avatars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.home-greeting__avatar {
+  animation: pixel-float 4s ease-in-out infinite;
+}
+
+.home-greeting__avatar--yiyi {
+  animation-delay: -2s;
+}
+
+.home-greeting__names {
+  margin: 0 0 2px;
+  color: var(--color-sage-dark);
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.home-greeting__line {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 13px;
+}
+
+.home-greeting__days {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 8px 14px;
+  background-color: var(--color-butter);
+  border: 2px solid var(--color-butter-deep);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-pixel-xs);
+  color: var(--color-on-butter);
+}
+
+.home-greeting__heart {
+  animation: pixel-twinkle 3.6s ease-in-out infinite;
+}
+
+.home-greeting__num {
+  font-family: var(--font-pixel);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.home-greeting__unit {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---- 底部三张信息卡 ---- */
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.home-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-5);
+  color: inherit;
+  text-decoration: none;
+}
+
+a.home-card {
+  transition:
+    transform var(--dur-fast) var(--ease-soft),
+    box-shadow var(--dur-fast) var(--ease-soft);
+}
+
+a.home-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 6px 6px 0 rgba(61, 59, 50, 0.16);
+}
+
+.home-card__eyebrow {
+  margin: 0;
+  color: var(--color-sage-dark);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.home-card__title {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.home-card__meta {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 12px;
+}
+
+.home-card__text {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.home-card__link {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  color: var(--color-sage-dark);
+  font-family: var(--font-pixel);
+  font-size: 11px;
+}
+
+.home-card__gift {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.home-card__gift .pixel-sprite {
+  flex-shrink: 0;
+}
+
+.home-card__status {
+  margin: 0;
+  padding: 4px 8px;
+  align-self: flex-start;
+  background-color: rgba(217, 186, 99, 0.28);
+  border: 1px solid rgba(217, 186, 99, 0.7);
+  border-radius: var(--radius-xs);
+  color: var(--color-on-butter);
+  font-size: 12px;
+}
+
+/* ---- 活动列表 ---- */
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.activity {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.activity__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.activity__text {
+  color: var(--color-ink);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.activity__time {
+  color: var(--color-ink-soft);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.home-card__button {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* ---- 平板：两列，活动卡占满一行 ---- */
+@media (max-width: 899px) {
+  .home-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-card--activity {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---- 手机：单列，问候区纵向排列 ---- */
+@media (max-width: 640px) {
+  .home-greeting {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+    padding: var(--space-4);
+  }
+
+  .home-greeting__names {
+    font-size: 17px;
+  }
+
+  .home-greeting__line {
+    font-size: 12px;
+  }
+
+  .home-greeting__days {
+    padding: 6px 12px;
+  }
+
+  .home-greeting__num {
+    font-size: 20px;
+  }
+
+  .home-cards {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: var(--space-4);
+  }
+
+  .home-card {
+    padding: var(--space-4);
+  }
+}
+
+/* ============================================================
+   Phase 11 Fix 2：Home 真实数据状态
+   ============================================================ */
+
+.home-data-status {
+  margin: var(--space-3) 0 0;
+  color: var(--color-ink-soft);
+  font-size: 12px;
+}
+
+.home-data-status--error {
+  color: var(--color-danger);
+}
+
+.home-card--empty {
+  justify-content: center;
+}
+
+.home-card--empty .home-card__text {
+  flex: 1;
+}
+
+.home-card--empty .home-card__link {
+  align-self: flex-start;
+}

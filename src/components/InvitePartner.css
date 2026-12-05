@@ -1,0 +1,129 @@
+/* ============================================================
+   Home — 邀请伙伴（Phase 11 Fix 1）
+   ============================================================ */
+
+.invite-card {
+  margin-top: var(--space-4);
+  padding: var(--space-5);
+}
+
+.invite-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.invite-card__eyebrow {
+  margin: 0 0 4px;
+  color: var(--color-on-butter);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.invite-card__title {
+  margin: 0 0 6px;
+  color: var(--color-sage-dark);
+  font-size: 20px;
+}
+
+.invite-card__lead {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.invite-card__error,
+.invite-card__copy-error {
+  margin: var(--space-3) 0 0;
+  padding: 8px 10px;
+  border: 2px solid var(--color-danger);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-pink-paper);
+  color: var(--color-danger);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.invite-card__result {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border: 2px solid var(--color-butter-deep);
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 250, 240, 0.7);
+}
+
+.invite-card__label {
+  margin: 0 0 6px;
+  color: var(--color-on-butter);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.invite-card__code-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.invite-card__code {
+  min-width: 0;
+  flex: 1;
+  padding: 9px 10px;
+  border: 2px solid var(--color-line-dark);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  text-overflow: ellipsis;
+}
+
+.invite-card__expiry {
+  margin: 8px 0 0;
+  color: var(--color-ink-soft);
+  font-size: 11px;
+}
+
+.invite-card__hint {
+  margin: var(--space-4) 0 0;
+  color: var(--color-ink-soft);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.invite-card__note {
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-3);
+  border-top: 2px dashed var(--color-line);
+  color: var(--color-ink-soft);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+@media (max-width: 640px) {
+  .invite-card {
+    padding: var(--space-4);
+  }
+
+  .invite-card__head {
+    flex-direction: column;
+  }
+
+  .invite-card__code-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .invite-card__code-row .pixel-button {
+    width: 100%;
+  }
+}
