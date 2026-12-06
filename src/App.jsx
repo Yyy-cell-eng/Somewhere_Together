@@ -7,6 +7,7 @@ import ProtectedRoute, { SessionLoading } from './components/ProtectedRoute.jsx'
 import WorldRoute from './components/WorldRoute.jsx'
 import AppLayout from './components/AppLayout.jsx'
 import AuthPage from './pages/AuthPage.jsx'
+import ResetPasswordPage from './pages/ResetPasswordPage.jsx'
 import OnboardingPage from './pages/OnboardingPage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import GardenPage from './pages/GardenPage.jsx'
@@ -36,6 +37,7 @@ function App() {
         <BrowserRouter>
           <Routes>
             <Route path="/auth" element={<AuthRoute />} />
+            <Route path="/reset-password" element={<ResetPasswordPage />} />
 
             <Route element={<ProtectedRoute />}>
               <Route path="start" element={<OnboardingPage />} />
